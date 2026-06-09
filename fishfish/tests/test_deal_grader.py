@@ -1,23 +1,36 @@
 """
 deal-grader.py 单元测试
 
-跑：python tests/test_deal_grader.py
+跑：python -m pytest tests/test_deal_grader.py -v
+或：python tests/test_deal_grader.py
 """
-import sys, os, importlib.util
-HERE = os.path.dirname(os.path.abspath(__file__))
-GRADER = os.path.join(HERE, '..', 'skill', 'scripts', 'deal-grader.py')
-spec = importlib.util.spec_from_file_location("deal_grader", GRADER)
-deal_grader = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(deal_grader)
-grade = deal_grader.grade
-depreciation_rate = deal_grader.depreciation_rate
-CONDITION_COEF = deal_grader.CONDITION_COEF
-credit_score = deal_grader.credit_score
-category_bonus = deal_grader.category_bonus
+import importlib
+# 优先用包导入（pip install -e . 后可用），失败再 fallback 到文件路径
+try:
+    from fishfish.skill.scripts.deal_grader import (
+        grade, depreciation_rate, CONDITION_COEF, credit_score, category_bonus,
+    )
+    CONDITION_DEFAULT = 0.50
+except ImportError:
+    import os, importlib.util
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    # 兼容旧路径：tests/test_deal_grader.py → ../skill/scripts/deal-grader.py
+    GRADER = os.path.join(HERE, '..', '..', 'skill', 'scripts', 'deal-grader.py')
+    if not os.path.exists(GRADER):
+        GRADER = os.path.join(HERE, '..', 'skill', 'scripts', 'deal-grader.py')
+    spec = importlib.util.spec_from_file_location("deal_grader", GRADER)
+    deal_grader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(deal_grader)
+    grade = deal_grader.grade
+    depreciation_rate = deal_grader.depreciation_rate
+    CONDITION_COEF = deal_grader.CONDITION_COEF
+    credit_score = deal_grader.credit_score
+    category_bonus = deal_grader.category_bonus
+    CONDITION_DEFAULT = deal_grader.CONDITION_DEFAULT
 
 
 def condition_coef(c):
-    return CONDITION_COEF.get(c, deal_grader.CONDITION_DEFAULT)
+    return CONDITION_COEF.get(c, CONDITION_DEFAULT)
 
 
 # ── 折旧率表 ────────────────────────────────────────────

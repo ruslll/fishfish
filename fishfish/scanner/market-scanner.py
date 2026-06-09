@@ -28,6 +28,15 @@ import subprocess
 from datetime import datetime, date
 from pathlib import Path
 
+# 集成 deal-grader 算法（包外跑 fallback）
+try:
+    from fishfish.skill.scripts.deal_grader import grade as _grade, CONDITION_COEF as _CC
+    HAS_GRADER = True
+except ImportError:
+    HAS_GRADER = False
+    _grade = None
+    _CC = {}
+
 # ── 路径 ────────────────────────────────────────────────
 TOOL_DIR = Path(r"C:\tools\market-monitor")
 PRODUCTS_DIR = TOOL_DIR / "products"
@@ -374,13 +383,48 @@ def run(config: dict):
     except Exception:
         pass
 
+    # ── 评分 + 过滤 ─────────────────────────────────
+    if HAS_GRADER and all_deals:
+        for deal in all_deals:
+            try:
+                result = _grade({
+                    "new_price": deal.get("retail_price", 0),
+                    "used_price": deal.get("price", 0),
+                    "age_months": deal.get("age_months", 12),
+                    "condition": deal.get("condition", "B"),
+                    "credit": deal.get("credit", "良好"),
+                    "sold": deal.get("sold", 0),
+                    "rating": deal.get("rating", 95.0),
+                    "desc": deal.get("desc", ""),
+                    "img_count": deal.get("img_count", 0),
+                    "inspection": deal.get("inspection", "unknown"),
+                    "category": deal.get("category"),
+                })
+                deal["grade"] = result["grade"]
+                deal["total_score"] = result["total_score"]
+                deal["reasoning"] = result.get("reasoning", "")
+            except Exception as e:
+                log(f"  ⚠️ grade 失败 [{deal.get('title','')[:20]}]: {e}")
+                deal["grade"] = "C"
+                deal["total_score"] = 0
+
+        # 按 config.min_score 过滤
+        min_score = config.get("min_score", 0)
+        before = len(all_deals)
+        all_deals = [d for d in all_deals if d.get("total_score", 0) >= min_score]
+        if before > len(all_deals):
+            log(f"  🔍 grade 过滤：{before} → {len(all_deals)}（阈值 {min_score}）")
+
     # 汇总
     log("─" * 40)
     if abort:
         log("⛔ 扫描被安全规则中断")
     elif all_deals:
-        all_deals.sort(key=lambda x: x["price"] / max(x["retail_price"], 1))
+        all_deals.sort(key=lambda x: (-x.get("total_score", 0), x["price"] / max(x["retail_price"], 1)))
         log(f"🎯 发现 {len(all_deals)} 个好价")
+        # 打印 grade 概览
+        for d in all_deals[:5]:
+            log(f"  {d.get('grade','?')} [{d.get('total_score',0):.0f}] ¥{d['price']:.0f} {d.get('title','')[:30]}")
         notify(all_deals, config_name, chat_id)
     else:
         log("📭 本次未发现好价")

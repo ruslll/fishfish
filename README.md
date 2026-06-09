@@ -2,6 +2,16 @@
 
 > 闲鱼好价扫描 + 二手商品评估算法的完整封装
 
+## 名字由来
+
+**fishfish** = 闲鱼（"闲鱼"拼音 xian yú 的"鱼"）+ fish（"鱼"的英文）。
+
+闲鱼的 logo 就是一条鱼，这个项目是**鱼鱼**（fishfish）：
+- 一条是**算法鱼**（deal-grader 评估好价）
+- 一条是**扫描鱼**（market-scanner 自动抓商品）
+
+两条鱼一起游，才能在闲鱼这片海里找到真正值得入手的商品。
+
 ## 这是什么
 
 一个 **Skill（评估算法）+ Tool（扫描器）** 的整合项目，用来在闲鱼上找真正值得入手的二手商品。
@@ -65,11 +75,19 @@ fishfish/
 ```bash
 git clone git@github.com:ruslll/fishfish.git
 cd fishfish
-python skill/scripts/deal-grader.py \
+pip install -e ".[test]"
+playwright install chromium
+
+# CLI
+python -m fishfish.skill.scripts.deal_grader \
   --new-price 1499 --used-price 346 --age-months 6 --condition S \
   --credit 极好 --sold 637 --rating 99 \
   --desc "全新未拆封 Anker Zolo 能量舱 A1695 银色 3C 认证" \
   --img-count 5 --inspection support --category power_bank
+
+# 或装包后
+pip install -e .
+fishfish-grade --new-price 1499 --used-price 346 ...
 ```
 
 输出：
@@ -96,18 +114,22 @@ cp -r skill/ ~/.hermes/skills/productivity/xianyu-deal-finder/
 
 ```bash
 # 1. 装依赖
-pip install playwright playwright_stealth
+pip install -e ".[test]"
 playwright install chromium
 
 # 2. 闲鱼扫码登录（生成 session）
-python scanner/capture-once.py
+python -m fishfish.scanner.capture_once
+# 或装包后
+fishfish-login
 
 # 3. 单次跑
-python scanner/market-scanner.py --config scanner/products/batch-morning.json
+python -m fishfish.scanner.market_scanner --config fishfish/scanner/products/batch-morning.json
+# 或装包后
+fishfish-scan --config fishfish/scanner/products/batch-morning.json
 
 # 4. cron 跑（每天 4 次）
 # 早 9:00 / 中 12:00 / 晚 18:00 / 夜 21:00
-# 调用：bash scanner/run-batch.sh batch-morning
+# 调用：bash fishfish/scanner/run-batch.sh batch-morning
 ```
 
 ## 添加新商品类目
@@ -125,8 +147,17 @@ skill 写了"适应性准则"——你只要说"加镜头"，skill 走 4 步：
 
 ```bash
 cd fishfish
-python -m pytest tests/ -v
+pip install -e ".[test]"
+pytest fishfish/tests/ -v
 ```
+
+## CI
+
+GitHub Actions 自动跑：
+- **每次 push / PR**：3.11 + 3.12 跑 12 个单元测试
+- **每次 release**：自动 build + publish 到 PyPI
+
+查看 `.github/workflows/`。
 
 ## 贡献
 

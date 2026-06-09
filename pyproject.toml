@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fishfish"
+version = "0.2.0"
+description = "闲鱼好价扫描 + 二手商品评估算法的完整封装"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "ruslll", email = "rusll@qq.com"},
+]
+keywords = ["xianyu", "goofish", "secondhand", "deal-finder", "ai-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "playwright-stealth>=1.0.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ruslll/fishfish"
+Issues = "https://github.com/ruslll/fishfish/issues"
+
+[project.scripts]
+fishfish-grade = "fishfish.scripts.deal_grader:main"
+fishfish-scan = "fishfish.scanner.market_scanner:main"
+fishfish-login = "fishfish.scanner.capture_once:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fishfish*"]
+
+[tool.setuptools.package-data]
+"fishfish.skill" = ["*.md"]
+"fishfish.skill.references" = ["*.md"]
+"fishfish.skill.templates" = ["*.json"]
+"fishfish.scanner" = ["*.sh", "*.json"]
+
+[tool.setuptools.package-dir]
+"fishfish.skill" = "skill"
+"fishfish.skill.references" = "skill/references"
+"fishfish.skill.scripts" = "skill/scripts"
+"fishfish.skill.templates" = "skill/templates"
+"fishfish.scanner" = "scanner"
+"fishfish.scanner.products" = "scanner/products"
+"fishfish.scanner.probes" = "scanner/probes"
+"fishfish.tests" = "tests"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
