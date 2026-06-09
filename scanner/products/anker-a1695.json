@@ -1,0 +1,42 @@
+{
+  "name": "Anker A1695 能量舱",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "analysis_note": "Anker Prime 27,650mAh 250W 能量舱（型号A1695）。G端电竞/出差人群关注；二手按新品55-60折为线，验货重点：电池循环次数/接口氧化/AC插头铜片。",
+  "eval_criteria": [
+    "电池健康度（循环次数）",
+    "AC 插头铜片氧化/插拔痕迹",
+    "USB-C / USB-A 接口无烧蚀/松动",
+    "充电协议 PD3.1 140W 是否支持",
+    "外观无明显磕碰/变色"
+  ],
+  "red_flags": [
+    "电池健康度<85%",
+    "AC 插头发黑/虚接",
+    "接口烧蚀/发黑",
+    "无实物图/描述含糊",
+    "价格<250（疑似山寨/拆机）"
+  ],
+  "products": [
+    {
+      "keyword": "安克 能量舱 A1695",
+      "retail_price": 1499,
+      "good_price": 950,
+      "great_price": 800,
+      "category": "powerbank"
+    },
+    {
+      "keyword": "Anker Prime 27650",
+      "retail_price": 1499,
+      "good_price": 950,
+      "great_price": 800,
+      "category": "powerbank"
+    },
+    {
+      "keyword": "安克 250W 充电宝",
+      "retail_price": 1499,
+      "good_price": 900,
+      "great_price": 750,
+      "category": "powerbank"
+    }
+  ]
+}

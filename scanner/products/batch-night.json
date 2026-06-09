@@ -1,0 +1,34 @@
+{
+  "name": "夜间批-剩余复核",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "products": [
+    {
+      "keyword": "Anker Prime 27650",
+      "retail_price": 1499,
+      "good_price": 950,
+      "great_price": 800,
+      "category": "powerbank"
+    },
+    {
+      "keyword": "安克 250W 充电宝",
+      "retail_price": 1499,
+      "good_price": 900,
+      "great_price": 750,
+      "category": "powerbank"
+    },
+    {
+      "keyword": "英睿达 X9 Pro 2TB",
+      "retail_price": 750,
+      "good_price": 480,
+      "great_price": 380,
+      "category": "ssd"
+    },
+    {
+      "keyword": "绿联 Revodok Pro 8合1",
+      "retail_price": 380,
+      "good_price": 220,
+      "great_price": 170,
+      "category": "hub"
+    }
+  ]
+}

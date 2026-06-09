@@ -1,0 +1,60 @@
+{
+  "name": "SSD + Hub 外设",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "analysis_note": "便携SSD和USB Hub：SSD关注写入量/健康度/0E报错，Hub关注接口稳定性/供电/发热。二手SSD按新品65折为线，Hub按55折（损耗品）。",
+  "eval_criteria": [
+    "SSD: 写入量(TBW)、健康度(%)、有无0E报错、接口是否松动",
+    "Hub: 接口全检、供电稳定性、发热情况、线材磨损"
+  ],
+  "red_flags": [
+    "SSD健康度<80%",
+    "SSD有0E/0F报错",
+    "矿盘/服务器拆机盘",
+    "Hub接口间歇性失灵",
+    "描述过于简单无实物图"
+  ],
+  "products": [
+    {
+      "keyword": "铠侠 XD20 1TB",
+      "retail_price": 550,
+      "good_price": 350,
+      "great_price": 280,
+      "category": "ssd"
+    },
+    {
+      "keyword": "铠侠 XD20 2TB",
+      "retail_price": 750,
+      "good_price": 500,
+      "great_price": 400,
+      "category": "ssd"
+    },
+    {
+      "keyword": "金士顿 XS1000 1TB",
+      "retail_price": 500,
+      "good_price": 320,
+      "great_price": 250,
+      "category": "ssd"
+    },
+    {
+      "keyword": "金士顿 XS1000 2TB",
+      "retail_price": 700,
+      "good_price": 460,
+      "great_price": 360,
+      "category": "ssd"
+    },
+    {
+      "keyword": "英睿达 X9 Pro 2TB",
+      "retail_price": 750,
+      "good_price": 480,
+      "great_price": 380,
+      "category": "ssd"
+    },
+    {
+      "keyword": "绿联 Revodok Pro 8合1",
+      "retail_price": 380,
+      "good_price": 220,
+      "great_price": 170,
+      "category": "hub"
+    }
+  ]
+}

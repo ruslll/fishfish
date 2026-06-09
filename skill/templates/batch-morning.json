@@ -1,0 +1,47 @@
+{
+  "name": "早间批-A1695+SSD前3",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "min_discount": 0.30,
+  "min_score": 60,
+  "min_seller_sold": 100,
+  "min_seller_rating": 95,
+  "require_3c_cert": true,
+  "products": [
+    {
+      "keyword": "安克 能量舱 A1695",
+      "new_price": 1499,
+      "category": "power_bank",
+      "condition_required": "S"
+    },
+    {
+      "keyword": "Anker Prime 27650",
+      "new_price": 1499,
+      "category": "power_bank",
+      "condition_required": "S"
+    },
+    {
+      "keyword": "安克 250W 充电宝",
+      "new_price": 1499,
+      "category": "power_bank",
+      "condition_required": "S"
+    },
+    {
+      "keyword": "铠侠 XD20 1TB",
+      "new_price": 550,
+      "category": "ssd",
+      "condition_required": "S"
+    },
+    {
+      "keyword": "铠侠 XD20 2TB",
+      "new_price": 750,
+      "category": "ssd",
+      "condition_required": "S"
+    },
+    {
+      "keyword": "金士顿 XS1000 1TB",
+      "new_price": 500,
+      "category": "ssd",
+      "condition_required": "S"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# 闲鱼敏感信息（session、cookies、登录状态）
+scanner/xianyu-session.json
+scanner/results.json
+scanner/scanner-state.json
+scanner/seen_ids.json
+scanner/monitor.log
+scanner/_*.py
+scanner/probes/_*.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 测试 artifacts
+scanner/products/_*.json
+tests/__pycache__/
+
+# 临时
+*.log
+*.tmp
+*.bak

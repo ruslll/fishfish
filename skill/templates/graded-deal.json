@@ -1,0 +1,31 @@
+{
+  "comment": "A1695 银色全新 评分后输出示例",
+  "input": {
+    "new_price": 1499,
+    "used_price": 346,
+    "age_months": 6,
+    "condition": "S",
+    "credit": "极好",
+    "sold": 637,
+    "rating": 99,
+    "desc": "全新未拆封 Anker Zolo 能量舱 A1695 银色 3C 认证",
+    "img_count": 5,
+    "inspection": "support",
+    "category": "power_bank"
+  },
+  "output": {
+    "used_price": 346,
+    "new_price": 1499,
+    "theoretical_value": 965.36,
+    "ref_price": 965.36,
+    "discount": 0.6416,
+    "discount_score": 38.5,
+    "seller_score": 80,
+    "seller_normalized": 36.0,
+    "category_bonus": 20,
+    "veto_triggered": false,
+    "total_score": 94.5,
+    "grade": "A"
+  },
+  "feishu_message": "✅ ¥346 — 全新未拆封（银色）⭐最便宜\n  Apple搬运工 / 7年老店 / 637件已售 / 好评率99%\n  性价比分: 94.5/100\n  👉 https://www.goofish.com/item?id=1051614944307"
+}

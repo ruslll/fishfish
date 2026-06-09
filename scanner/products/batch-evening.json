@@ -1,0 +1,41 @@
+{
+  "name": "晚间批-全量复核",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "products": [
+    {
+      "keyword": "安克 能量舱 A1695",
+      "retail_price": 1499,
+      "good_price": 950,
+      "great_price": 800,
+      "category": "powerbank"
+    },
+    {
+      "keyword": "铠侠 XD20 1TB",
+      "retail_price": 550,
+      "good_price": 350,
+      "great_price": 280,
+      "category": "ssd"
+    },
+    {
+      "keyword": "铠侠 XD20 2TB",
+      "retail_price": 750,
+      "good_price": 500,
+      "great_price": 400,
+      "category": "ssd"
+    },
+    {
+      "keyword": "金士顿 XS1000 1TB",
+      "retail_price": 500,
+      "good_price": 320,
+      "great_price": 250,
+      "category": "ssd"
+    },
+    {
+      "keyword": "金士顿 XS1000 2TB",
+      "retail_price": 700,
+      "good_price": 460,
+      "great_price": 360,
+      "category": "ssd"
+    }
+  ]
+}

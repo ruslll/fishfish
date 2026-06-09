@@ -1,0 +1,27 @@
+{
+  "name": "中间批-SSD后2+Hub",
+  "chat_id": "oc_6f35f704da90055606a72fab813f076d",
+  "products": [
+    {
+      "keyword": "金士顿 XS1000 2TB",
+      "retail_price": 700,
+      "good_price": 460,
+      "great_price": 360,
+      "category": "ssd"
+    },
+    {
+      "keyword": "英睿达 X9 Pro 2TB",
+      "retail_price": 750,
+      "good_price": 480,
+      "great_price": 380,
+      "category": "ssd"
+    },
+    {
+      "keyword": "绿联 Revodok Pro 8合1",
+      "retail_price": 380,
+      "good_price": 220,
+      "great_price": 170,
+      "category": "hub"
+    }
+  ]
+}
